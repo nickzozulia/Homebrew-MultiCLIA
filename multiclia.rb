@@ -1,16 +1,34 @@
 class Multiclia < Formula
-  desc "Terminal hub of everyday tools with an AI assistant. MultiCLIA 5.1 Smith-Morra"
-  homepage "https://github.com/Akillot/MultiCLIA"
-  url "https://github.com/Akillot/MultiCLIA/releases/download/v5.1.0/MultiCLIA-jar-with-dependencies.jar"
-  version "5.1.0"
-  sha256 "bc7ef9bfa607eb97b72c3c2d11d5eb80e79630b0dc4126154b42abbb994073e8"
+  desc "Terminal hub of everyday tools with an AI assistant"
+  homepage "https://github.com/nickzozulia/multiCLIA"
+  version "5.2.0"
   license "MIT"
 
-  depends_on "openjdk"
+  on_macos do
+    on_arm do
+      url "https://github.com/nickzozulia/multiCLIA/releases/download/v5.2.0/multiclia-5.2.0-macos-arm64.tar.gz"
+      sha256 "e3b699bf00f876f699b5a952ad03cf5b1a3bd104f7e6b1b0442b1ceb1b516441"
+    end
+    on_intel do
+      url "https://github.com/nickzozulia/multiCLIA/releases/download/v5.2.0/multiclia-5.2.0-macos-x64.tar.gz"
+      sha256 "84240413d1bd4049c5642b1c5ab5942f9ed037830492ca917f4fbec06a301213"
+    end
+  end
+
+  on_linux do
+    on_arm do
+      url "https://github.com/nickzozulia/multiCLIA/releases/download/v5.2.0/multiclia-5.2.0-linux-arm64.tar.gz"
+      sha256 "ba79d40140b3dc076d1ee831a0f56fcdcdc6717750606940ebf3b903bcf6021e"
+    end
+    on_intel do
+      url "https://github.com/nickzozulia/multiCLIA/releases/download/v5.2.0/multiclia-5.2.0-linux-x64.tar.gz"
+      sha256 "48b32b31f7a498c5e5beec1aa0af79fce06127e3ab8a86612dcc2b9c69f546ad"
+    end
+  end
 
   def install
-    libexec.install "MultiCLIA-jar-with-dependencies.jar"
-    bin.write_jar_script libexec/"MultiCLIA-jar-with-dependencies.jar", "multiclia"
+    libexec.install Dir["*"]
+    bin.install_symlink libexec/"bin/multiclia"
   end
 
   test do
